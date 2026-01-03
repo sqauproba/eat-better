@@ -12,7 +12,7 @@ const OrderConfirm = () => {
     useEffect(() => {
         if (!orderId) return;
 
-        fetch(`http://localhost:5265/api/entities/collection/order/${orderId}/items?offset=0&limit=100&sort[id]=-1`)
+        fetch(`/api/entities/collection/order/${orderId}/items?offset=0&limit=100&sort[id]=-1`)
             .then(res => {
                 if (!res.ok) throw new Error('Failed to fetch order items');
                 return res.json();
@@ -56,8 +56,8 @@ const OrderConfirm = () => {
                             <tr key={item.id} style={{ borderBottom: '1px solid #eee' }}>
                                 <td style={{ padding: '10px' }}>{item.id}</td>
                                 <td style={{ padding: '10px' }}>
-                                    {/* Handle potentially unresolved relation or complex object */}
-                                    {typeof item.name === 'object' ? item.name.name || item.name.id : item.name}
+                                    {/* Display product name from nested object */}
+                                    {item.name?.name || item.name?.id || item.name || 'N/A'}
                                 </td>
                                 <td style={{ padding: '10px' }}>{item.count}</td>
                             </tr>
